@@ -75,22 +75,22 @@ services:
 
 ---
 
-## 3. Use the library's source code (optional)
+## 3. Use the library's source code
 
-When the library's `package.json` has an `exports` entry with a `development` condition that points to its TypeScript source, Vite's dev server
-uses that source directly, so the library does not need to be rebuilt after each change:
+The app uses the TypeScript source of an overlaid library directly, so the library does not need to be rebuilt after a change, and the dev
+server hot-reloads it. This needs no special entry in the library's `package.json`: its entry point (`main`, or the `default` condition of
+`exports`) points to the compiled file (e.g. `./index.js`), which doesn't exist in the source directory, and then both Vite and `tsc` fall back
+to the TypeScript file next to it (`./index.ts`).
 
-```json
-{
-  "name": "skandha",
-  "exports": {
-    ".": {
-      "development": "./index.ts",
-      "default": "./index.js"
-    }
-  }
-}
-```
+### Key rules
+
+- **Keep compiled files out of the library's source directory** — when `index.js` exists next to `index.ts` (e.g. after running `tsc` in
+  place), Vite uses the compiled file, and changes to the source no longer show up. Build the library into a separate directory: the
+  `npm-publish` command of the frontend service (`extra/jaz/npm_tools.py`) builds it into a temporary directory, and publishes from there.
+- **Don't add a `development` condition to `exports`** — Vite's dev server applies the `development` condition by default. When a library is
+  published with a `development` entry that points to a TypeScript file that isn't in the package, the dev server of every app that uses the
+  library fails to load it. Older libraries have such an entry: `npm-publish` removes it from the published `package.json`, so it is harmless
+  there, but don't publish these libraries in another way.
 
 ---
 
@@ -100,3 +100,4 @@ uses that source directly, so the library does not need to be rebuilt after each
 - [ ] Each overlaid library has a `portal:/npm/<package-name>` dependency in `package.json`
 - [ ] Each `portal:` dependency has its published version in `dependencies_overlaid`
 - [ ] `yarn install` was run inside the container
+- [ ] The source directory of each overlaid library has no compiled `.js` files next to its `.ts` files

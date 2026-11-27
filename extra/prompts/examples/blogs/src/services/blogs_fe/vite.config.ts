@@ -8,9 +8,6 @@ const playgroundPort = 3200;
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), checker({ typescript: true })],
-  resolve: {
-    conditions: ['development'],
-  },
   esbuild: {
     // The npm overlays in /npm are compiled with the tsconfig settings below.
     // Without useDefineForClassFields, an uninitialized field such as `@data item?: T`
