@@ -13,9 +13,10 @@ The paths below assume a flat `spec` directory. When `spec` has a subdirectory p
 I can ask you to fast-track a feature to a phase, e.g. "fast-track to the tests". You then do all the phases from
 the current one up to and including that phase, in one go, without stopping for my reviews in between.
 
-- Where a phase tells you to ask me about a design choice, pick the answer that you would have proposed, and record
-  it in the decisions of the draft scenario as usual.
-- When a choice is too uncertain or too important to make alone, stop and ask me.
+- Fast-tracking skips my reviews, not my answers: when questions come up (in any phase), still stop and ask me, and
+  continue once I have answered. Ask about everything that would change the design or what the tests assert.
+- Where a phase tells you to ask me about a minor design choice (one with a clear best option), you may pick the
+  answer that you would have proposed, and record it in the decisions of the draft scenario as usual.
 - When you reach the end of the fast-tracked phase, list the decisions that you made on my behalf, and ask me to
   review the result. For each decision, also list the alternatives that you didn't pick, so that I can ask you to
   switch to one of them.
@@ -45,7 +46,7 @@ to understand the flow.
 ### The layout of a draft scenario
 
 `RULE`: write a draft scenario in this layout (see the example in
-`examples/bookie/extra/spec/scenarios/s20_a_user_exports_a_book/scenario.py`):
+`examples/bookie/extra/spec/scenarios/s020_a_user_exports_a_book/scenario.py`):
 
 - The introduction, the diagram and the footnotes are written as in a final scenario. The flow chart groups its
   steps in titled subgraphs, one per goal (e.g. `subgraph export ["Write the export file"]`). The footnotes stay
@@ -55,11 +56,12 @@ to understand the flow.
   - Each milestone is a numbered `###` section, named after what the user does (e.g. `### 2. Alice exports a book
     that was exported before`). Under the title, a `Groups:` line names the subgraphs of the flow chart that the
     milestone covers.
-  - The milestone is a numbered list of the steps of the workflow: what the user does, and what should happen. Use
-    example people and data (Alice, Bob, a concrete title), and nest numbered sub-steps when a step has parts.
-  - Under the step that it belongs to, a `- Detail:` bullet adds a rule or a technical choice (e.g. how a file name
-    is derived), and a `- Edge-case:` bullet describes what happens when something goes differently (e.g. the file
-    exists, the disk is full). Keep these out of the numbered steps, so that the steps stay the main story.
+  - The milestone is a flow chart of the steps of the workflow (see "The milestone charts" below): what the user
+    does, and what should happen. Use example people and data (Alice, Bob, a concrete title).
+  - A call-out in the chart, attached to the step that it belongs to, adds the rules and technical choices of that
+    step (e.g. how a file name is derived), and the edge-cases, marked with `Edge-case:`, which describe what
+    happens when something goes differently (e.g. the file exists, the disk is full). Keep these out of the steps
+    of the chart, so that the steps stay the main story.
   - The section ends with a `### Decisions` section: one bullet per decision that was made, with the
     alternative(s) that were not chosen, and "(the user's choice)" when I made the decision. Open questions also go
     here, marked as open, with a proposal. A change to the behaviour of an existing scenario is also listed here.
@@ -71,16 +73,43 @@ to understand the flow.
 
 Groups: "Write the export file".
 
-1. Alice exports "The Lorem Book" again. Bookie asks whether it should overwrite `the_lorem_book.md`, and Alice
-   confirms.
-   - Detail: the file name is the title of the book in snake case.
-   - Edge-case: with `--yes`, Bookie overwrites the file without asking.
+(the milestone chart, see below)
 
 ### Decisions
 
 - An existing file is only overwritten after a confirmation (the user's choice). Alternative: add a number to the
   file name.
 - Open: can a user export a single chapter? Proposal: no, only whole books.
+```
+
+### The milestone charts
+
+`RULE`: write the chart of a milestone in this format:
+
+- It is a `flowchart TD`. A rounded start node (`(["..."])`) says who starts the milestone, and in which situation.
+  The labels of the arrows say what the user does, and the boxes what the app does in response. A short milestone
+  has a short chart; a milestone with a single step has a chart with a single arrow.
+- Each call-out is a node with the class `note`, joined to its step with a dotted line (`step -.- note_1`). It has a
+  bold title, which states the point of the call-out (as the title of a footnote does), and a bullet (`•`) per rule,
+  choice or edge-case. Only edge-cases get a label (`Edge-case:`). A step may have more than one call-out, e.g. to
+  keep the call-outs of one topic together.
+- The text of a call-out is broken into lines of at most about 112 characters with `<br/>`; a continuation line of
+  a bullet starts with `#nbsp;#nbsp;`. The first line of the chart raises the width at which Mermaid wraps a label
+  (it is 200px by default), so that the call-outs are as wide as their lines. The chart ends with the `classDef`
+  of the call-outs.
+- In the labels, write a double quote as `#quot;`, `<` as `#lt;` and `>` as `#gt;`, and inline code as
+  `<code>...</code>` (Mermaid doesn't render backticks). Don't use a Mermaid keyword (e.g. `end`, `call`) as the id
+  of a node.
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 900}}}%%
+flowchart TD
+    start(["Alice has exported The Lorem Book before"]) -- "Alice exports The Lorem Book again" --> ask["Ask whether to overwrite the_lorem_book.md"]
+    ask -- "Alice confirms" --> write["Overwrite the file"]
+    note_1["<b>The file name follows the title</b><br/>• The file name is the title of the book in snake case.<br/>• Edge-case: with <code>--yes</code>, Bookie overwrites the file without asking."]:::note
+    ask -.- note_1
+
+    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
 
 ### The glossary

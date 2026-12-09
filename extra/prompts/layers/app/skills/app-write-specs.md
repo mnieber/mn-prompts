@@ -84,12 +84,13 @@ In the design phase, a new feature is described in a draft scenario (see the
 [development workflow](./app-apply-development-phases.md)): a scenario file without the `run_scenario` function, whose
 markdown ends with a `## Design notes (to be dropped)` section. In the scenarios phase, the draft is converted into a
 final scenario: the design notes are removed, and the `run_scenario` function is added. See
-`examples/bookie/extra/spec/scenarios/s20_a_user_exports_a_book/scenario.py` for an example of a draft scenario.
+`examples/bookie/extra/spec/scenarios/s020_a_user_exports_a_book/scenario.py` for an example of a draft scenario.
 
 ## Numbering
 
-Except in legacy spec directories, the initial scenarios use decadal numbering: s10_foo, s20_bar, s30_baz, etc.
-This leaves room to insert other scenarios later (s05_hello).
+Except in legacy spec directories, the scenarios are numbered with three digits, and the initial scenarios use
+decadal numbering: s010_foo, s020_bar, s030_baz, etc. This leaves room to insert other scenarios later
+(s005_hello). With three digits, the scenarios stay in order when they are sorted by name, also past s090.
 
 ### The run_scenario function
 
