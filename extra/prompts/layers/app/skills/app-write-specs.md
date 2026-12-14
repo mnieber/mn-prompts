@@ -180,6 +180,10 @@ along the way, and what the user ends up with. It reads top to bottom (`flowchar
 - When the chart has choices, it ends with `classDef choice color:#c9a227`, which colours them.
 - A scenario with independent goals (e.g. editing and deleting a blog post) has a trigger per goal, so that the
   chart has several starting points.
+- When the chart gets too wide (e.g. several triggers or long branches next to each other), split it into several
+  charts under `## Diagram`, each under a `###` heading named after its goals. Within a chart, prefer one trigger
+  with a choice (e.g. "What does the participant do?") over several triggers next to each other, and keep the
+  labels of parallel branches short.
 
 `RULE`: keep the nodes short. What the reader needs to know beyond the step itself goes into a call-out of the step
 (see below).

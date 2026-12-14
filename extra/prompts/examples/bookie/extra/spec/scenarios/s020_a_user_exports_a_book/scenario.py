@@ -90,11 +90,8 @@ flowchart TD
     classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
 
-### Decisions
+### Other decisions
 
-- The format follows the extension of the file (the user's choice). Alternative: a `--format` option.
-- An existing file is only overwritten after a confirmation, or with `--yes`. Alternative: add a number to the file
-  name.
 - Export is an option of `create-book`, since Bookie doesn't store books. Alternative: store the books, and add an
   `export-book` command.
 - Open: can a user export a single chapter? Proposal: no, only whole books.

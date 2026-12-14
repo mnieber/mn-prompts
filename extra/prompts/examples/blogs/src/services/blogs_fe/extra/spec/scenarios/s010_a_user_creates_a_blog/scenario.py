@@ -31,19 +31,14 @@ The user creates a new blog from the blog list, with a form.
 ## Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
     visit(["The user visits the blogs route"]) --> button
 
     subgraph create_blog ["Create a blog for the user"]
         button["Show the create-blog button in the top bar of the DashboardFrame"] --> press["The user presses the create-blog button"]
         press --> form["The user fills out and submits the blog form"]
-        form --> create["Create the blog [1]"]
+        form --> create["Create the blog"]
     end
 ```
-
-### Footnotes
-
-#### [1] - The BlogFormView creates the blog with a mutation
-
-`BlogFormView` calls `CreateBlog` with the blog form data. `CreateBlog` creates and returns the blog.</br>
 """

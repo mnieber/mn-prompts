@@ -10,11 +10,12 @@ title or content is refused.
 ## Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
     update_request(["The frontend calls the UpdateBlogPostApiView"]) --> check
 
     subgraph edit_blog_post ["Edit a blog post in the blog"]
-        check["Check the title and the content for forbidden words [1]"] --> forbidden{{"Are there forbidden words?"}}:::choice
+        check["Check the title and the content for forbidden words"] --> forbidden{{"Are there forbidden words?"}}:::choice
         forbidden -- yes --> refused["Raise an error"]
         forbidden -- no --> update["Update the blog post"]
         update --> returned["Return the blog post"]
@@ -23,21 +24,13 @@ flowchart TD
     delete_request(["The frontend calls the DeleteBlogPostsApiView"]) --> delete_posts
 
     subgraph delete_blog_posts ["Delete some blog posts in the blog"]
-        delete_posts["Delete the blog posts [2]"]
+        delete_posts["Delete the blog posts"]
     end
 
+    note_1["<b>The blog posts are deleted without a check</b>"]:::note
+    delete_posts -.- note_1
+
     classDef choice color:#c9a227
+    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
-
-### Footnotes
-
-#### [1] - The action checks the form before it updates the blog post
-
-The API view calls `update_blog_post` with the `update_blog_post_form`.</br>
-`update_blog_post` calls `has_forbidden_words` on the `title` and the `content`. When it finds forbidden words, it
-raises `UpdateBlogPostFormContainsForbiddenWordsError`.</br>
-
-#### [2] - The blog posts are deleted without a check
-
-The API view calls `delete_blog_posts` with the `delete_blog_posts_form`, which deletes the selected posts.</br>
 

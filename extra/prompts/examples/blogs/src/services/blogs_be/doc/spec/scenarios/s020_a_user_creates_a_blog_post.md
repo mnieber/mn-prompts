@@ -10,11 +10,12 @@ its title or content is refused.
 ## Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
     request(["The frontend calls the CreateBlogPostApiView"]) --> check
 
     subgraph create_blog_post ["Create a blog post in the blog"]
-        check["Check the title and the content for forbidden words [1]"] --> forbidden{{"Are there forbidden words?"}}:::choice
+        check["Check the title and the content for forbidden words"] --> forbidden{{"Are there forbidden words?"}}:::choice
         forbidden -- yes --> refused["Raise an error"]
         forbidden -- no --> create["Create the blog post"]
         create --> returned["Return the blog post"]
@@ -22,12 +23,4 @@ flowchart TD
 
     classDef choice color:#c9a227
 ```
-
-### Footnotes
-
-#### [1] - The action checks the form before it creates the blog post
-
-The API view calls `create_blog_post` with the `create_blog_post_form`.</br>
-`create_blog_post` calls `has_forbidden_words` on the `title` and the `content`. When it finds forbidden words, it
-raises `CreateBlogPostFormContainsForbiddenWordsError`.</br>
 

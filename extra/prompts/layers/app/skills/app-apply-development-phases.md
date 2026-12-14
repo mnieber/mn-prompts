@@ -16,7 +16,7 @@ the current one up to and including that phase, in one go, without stopping for 
 - Fast-tracking skips my reviews, not my answers: when questions come up (in any phase), still stop and ask me, and
   continue once I have answered. Ask about everything that would change the design or what the tests assert.
 - Where a phase tells you to ask me about a minor design choice (one with a clear best option), you may pick the
-  answer that you would have proposed, and record it in the decisions of the draft scenario as usual.
+  answer that you would have proposed, and record it in the draft scenario as usual.
 - When you reach the end of the fast-tracked phase, list the decisions that you made on my behalf, and ask me to
   review the result. For each decision, also list the alternatives that you didn't pick, so that I can ask you to
   switch to one of them.
@@ -34,7 +34,7 @@ Design notes (to be dropped)` section at the end of its markdown. The draft scen
 not yet in the scenarios.
 
 `RULE`: in the design phase, only write new (draft) scenarios. Don't update the existing scenarios: when the feature
-changes the behaviour of an existing scenario, say so in the decisions of the draft. The existing scenarios are
+changes the behaviour of an existing scenario, say so in the other decisions of the draft. The existing scenarios are
 updated in the scenarios phase.
 
 `RULE`: don't decide on the code units in the design phase: the tests decide them (see the test plan). The flow chart
@@ -63,9 +63,11 @@ to understand the flow.
     step (e.g. how a file name is derived), and the edge-cases, marked with `Edge-case:`, which describe what
     happens when something goes differently (e.g. the file exists, the disk is full). Keep these out of the steps
     of the chart, so that the steps stay the main story.
-  - The section ends with a `### Decisions` section: one bullet per decision that was made, with the
-    alternative(s) that were not chosen, and "(the user's choice)" when I made the decision. Open questions also go
-    here, marked as open, with a proposal. A change to the behaviour of an existing scenario is also listed here.
+  - The section ends with a `### Other decisions` section: one bullet per decision that the charts don't show
+    already, with the alternative(s) that were not chosen, and "(the user's choice)" when I made the decision. A
+    decision that a chart shows (the diagram or a milestone chart, with their call-outs) is not repeated here.
+    Open questions also go here, marked as open, with a proposal. A change to the behaviour of an existing scenario
+    is also listed here.
 
 ```markdown
 ## Design notes (to be dropped)
@@ -76,10 +78,10 @@ Groups: "Write the export file".
 
 (the milestone chart, see below)
 
-### Decisions
+### Other decisions
 
-- An existing file is only overwritten after a confirmation (the user's choice). Alternative: add a number to the
-  file name.
+- Export is an option of `create-book`, since Bookie doesn't store books (the user's choice). Alternative: store the
+  books, and add an `export-book` command.
 - Open: can a user export a single chapter? Proposal: no, only whole books.
 ```
 
@@ -186,8 +188,8 @@ are left to the tests.
     flow chart. The rest is covered by the tests.
   - Add the `run_scenario` function, with the code units of the feature.
   - Remove the `## Design notes (to be dropped)` section.
-- Update the existing scenarios whose behaviour the feature changed (the decisions of the draft list the ones that
-  were known in the design phase). A draft scenario may also be merged into an existing scenario, when that reads
+- Update the existing scenarios whose behaviour the feature changed (the other decisions of the draft list the ones
+  that were known in the design phase). A draft scenario may also be merged into an existing scenario, when that reads
   better.
 - When no draft scenario is left, the feature is done. The glossary is not emptied: check that the concepts of the
   feature are in it, and that their entries match the final design.
