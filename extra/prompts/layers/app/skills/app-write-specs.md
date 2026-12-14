@@ -72,8 +72,8 @@ The `External` module is a special virtual namespace used only for external acto
 Each scenario file contains:
 
 1. A `run_scenario()` function that describes the scenario logic using the sunya Python DSL.
-2. A `markdown_node` with a structured markdown section. This markdown section has a fixed format with a **Diagram**
-   section (a flow chart) and a **Footnotes** subsection.
+2. A `markdown_node` with a structured markdown section. This markdown section has a fixed format: a short
+   description, and a **Diagram** section (a flow chart with call-outs).
 
 `RULE`: by default, the diagram of a scenario is a flow chart, as described below. Only use the sequence-diagram
 format (see the `app-write-sequence-diagrams` skill) when I ask for it.
@@ -126,7 +126,7 @@ with the(r.frontend).calls_the(r.action).with_the(r.form):
 
 ### The markdown section
 
-`RULE:` The markdown section starts with a short description that should not duplicate the details that are already described in the diagram and the footnotes. Avoid explaining the flow in the introduction and then explaining it again in the diagram.
+`RULE:` The markdown section starts with a short description that should not duplicate the details that are already described in the diagram and its call-outs. Avoid explaining the flow in the introduction and then explaining it again in the diagram.
 
 `RULE:` Don't insert cross-references to other scenarios, as these go stale quickly. Instead, assume that the reader will find the related scenarios on their own.
 
@@ -138,29 +138,24 @@ A short description of the scenario.
 ## Diagram
 
 \```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
     start(["The user does X"]) --> check{{"Is Y the case?"}}:::choice
-    check -- yes --> done["Show Z [2]"]
+    check -- yes --> done["Show Z"]
     check -- no --> step_a
 
     subgraph goal_a ["Achieve goal A"]
-        step_a["Do A [1]"] --> step_b["Do B"]
+        step_a["Do A"] --> step_b["Do B"]
     end
 
     step_b --> done
 
+    note_1["<b>A claim about doing A</b><br/>• A rule or choice that the reader needs to know."]:::note
+    step_a -.- note_1
+
     classDef choice color:#c9a227
+    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 \```
-
-### Footnotes
-
-#### [1] - A claim about doing A
-
-Details of doing A, which mention the code-units that are involved (e.g. `create_foo` and `FooView`).</br>
-
-#### [2] - A claim about showing Z
-
-Details of showing Z.</br>
 ````
 
 ### The flow chart
@@ -186,19 +181,32 @@ along the way, and what the user ends up with. It reads top to bottom (`flowchar
 - A scenario with independent goals (e.g. editing and deleting a blog post) has a trigger per goal, so that the
   chart has several starting points.
 
-`RULE`: keep the nodes short. The details go into footnotes: a node refers to its footnote with a marker at the end
-of its label (e.g. `["Mark the interrupted calls [2]"]`). The footnotes are numbered in the order in which they
-appear in the chart.
+`RULE`: keep the nodes short. What the reader needs to know beyond the step itself goes into a call-out of the step
+(see below).
 
-### The footnotes
+### The call-outs
 
-Each footnote is a `####` section, named `[n] - <claim>`, where the claim is the main point of the footnote (e.g.
-`#### [1] - The proxy only answers the SPA`). The body gives the details that the reader needs to understand the
-design, and mentions the code-units that are involved. Each sentence (or group of related sentences) ends with
-`</br>`.
+A call-out adds to a step what the reader needs to know about it: a rule, a choice that the user sees, or a reason.
 
-`RULE`: a footnote explains the high-level design, not the edge cases (see the goal of the spec files). Only add a
-footnote to a node when there is something to explain.
+- A call-out is a node with the class `note`, joined to its step with a dotted line (`step -.- note_1`). Its ids are
+  numbered in the order of the chart (`note_1`, `note_2`, ...), and they follow the steps of the chart.
+- It has a bold title, which states the point of the call-out (e.g. `<b>Copies cannot be recalled</b>`), and
+  optionally a bullet (`•`) per rule or choice. A call-out whose title says it all has no bullets.
+- The text is broken into lines of at most about 112 characters with `<br/>`; a continuation line of a bullet starts
+  with `#nbsp;#nbsp;`. The first line of the chart raises the width at which Mermaid wraps a label (it is 200px by
+  default), so that the call-outs are as wide as their lines. The chart ends with the `classDef` of the call-outs.
+- In the labels, write a double quote as `#quot;`, `<` as `#lt;` and `>` as `#gt;`, and inline code as
+  `<code>...</code>` (Mermaid doesn't render backticks).
+
+`RULE`: a call-out explains the high-level design, not the edge cases (see the goal of the spec files), and only the
+technical details that the reader of the scenario needs to understand the workflow and the features. Leave out code
+units, storage details and mechanisms that the reader doesn't need: the tests and the code describe them, and an
+architecture decision belongs in an architecture document (e.g. an ADR card) when the project has one. Only add a
+call-out to a step when there is something to explain.
+
+`RULE`: don't use footnotes, unless a point can't be made in a call-out (e.g. a table, or an explanation that
+needs several paragraphs). Such a footnote is a `####` section under `### Footnotes` after the diagram, named
+`[n] - <claim>`, and its step ends with the marker `[n]`.
 
 ### The sunya DSL
 

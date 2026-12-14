@@ -46,13 +46,14 @@ bad words.
 ## Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
     create(["The user calls create_book with the create_book_form"]) --> book
 
     subgraph create_book ["Create a book with lorem ipsum text"]
-        book["Create the book"] --> chapter["Create a chapter [1]"]
+        book["Create the book"] --> chapter["Create a chapter"]
         chapter --> paragraph["Create a paragraph with lorem ipsum text"]
-        paragraph --> filter["Filter the paragraph to have at most N bad words [2]"]
+        paragraph --> filter["Filter the paragraph to have at most N bad words"]
         filter --> add_paragraph["Add the paragraph to the chapter"]
         add_paragraph --> more_paragraphs{{"Are there more paragraphs?"}}:::choice
         more_paragraphs -- yes --> paragraph
@@ -62,18 +63,10 @@ flowchart TD
         all_chapters -- yes --> returned["Return the book"]
     end
 
+    note_1["<b>A bad word contains an 'a' or a 'b'</b><br/>• After stripping the #quot;aaa#quot; prefix."]:::note
+    filter -.- note_1
+
     classDef choice color:#c9a227
+    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
-
-### Footnotes
-
-#### [1] - create_book delegates to the chapter actions
-
-`create_book` calls `create_chapter` with the `create_chapter_form` for each chapter. `create_chapter` calls
-`create_paragraph` for each paragraph.</br>
-
-#### [2] - A bad word contains an 'a' or a 'b'
-
-`create_paragraph` calls the `is_bad_word` rule for each word. A word is bad when it contains an 'a' or a 'b' after
-stripping the "aaa" prefix.</br>
 """

@@ -11,11 +11,12 @@ the book in Markdown or as plain text, and never overwrites a file without askin
 ## Diagram
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
     start(["The user creates a book with --export"]) --> create["Create the book"]
 
     subgraph render ["Render the book"]
-        create --> format{{"Which format did the user choose? [1]"}}:::choice
+        create --> format{{"Which format did the user choose?"}}:::choice
         format -- markdown --> markdown["Render the chapters as Markdown sections"]
         format -- text --> text["Render the chapters as plain text"]
     end
@@ -24,7 +25,7 @@ flowchart TD
     text --> exists
 
     subgraph export ["Write the export file"]
-        exists{{"Does the file exist? [2]"}}:::choice
+        exists{{"Does the file exist?"}}:::choice
         exists -- no --> write["Write the file"]
         exists -- yes --> confirm{{"Does the user confirm?"}}:::choice
         confirm -- yes --> write
@@ -33,18 +34,14 @@ flowchart TD
 
     write --> report["Print the path of the file"]
 
+    note_1["<b>The format follows the extension</b><br/>• The user chooses it with the extension of the file (<code>.md</code> or <code>.txt</code>)."]:::note
+    format -.- note_1
+    note_2["<b>An existing file is never overwritten silently</b>"]:::note
+    exists -.- note_2
+
     classDef choice color:#c9a227
+    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
-
-### Footnotes
-
-#### [1] - The format follows the extension
-
-The user chooses the format with the extension of the file (`.md` or `.txt`).</br>
-
-#### [2] - An existing file is never overwritten silently
-
-Bookie asks before it overwrites a file.</br>
 
 ## Design notes (to be dropped)
 

@@ -11,7 +11,7 @@ The five phases of developing a feature (design, test plan, tests, code and scen
 
 ### Writing specs
 
-How to write scenario specs: the spec layout (flat or per topic), implicit code-unit declarations, the sunya DSL (goals and steps), the markdown section with its flow chart and footnotes, and draft scenarios.
+How to write scenario specs: the spec layout (flat or per topic), implicit code-unit declarations, the sunya DSL (goals and steps), the markdown section with its flow chart and call-outs, and draft scenarios.
 → [app-write-specs](./skills/app-write-specs.md)
 
 ### Writing scenarios with a sequence diagram

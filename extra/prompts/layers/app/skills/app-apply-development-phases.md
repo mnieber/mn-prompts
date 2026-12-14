@@ -38,7 +38,7 @@ changes the behaviour of an existing scenario, say so in the decisions of the dr
 updated in the scenarios phase.
 
 `RULE`: don't decide on the code units in the design phase: the tests decide them (see the test plan). The flow chart
-and the footnotes describe the workflow and the features. Only name a code unit that already exists, when it helps
+and its call-outs describe the workflow and the features. Only name a code unit that already exists, when it helps
 to understand the flow.
 
 `RULE`: when I ask you to review a design then focus on weaknesses and gaps in the main features and workflows. Details and less important edge-cases can be identified later.
@@ -48,9 +48,10 @@ to understand the flow.
 `RULE`: write a draft scenario in this layout (see the example in
 `examples/bookie/extra/spec/scenarios/s020_a_user_exports_a_book/scenario.py`):
 
-- The introduction, the diagram and the footnotes are written as in a final scenario. The flow chart groups its
-  steps in titled subgraphs, one per goal (e.g. `subgraph export ["Write the export file"]`). The footnotes stay
-  short: they describe the main design, and they grow when the draft is converted into the final scenario.
+- The introduction and the diagram (with its call-outs) are written as in a final scenario. The flow chart groups
+  its steps in titled subgraphs, one per goal (e.g. `subgraph export ["Write the export file"]`). The call-outs
+  stay short: they describe the main design, and they are brought up to date when the draft is converted into the
+  final scenario.
 - The `## Design notes (to be dropped)` section holds what the final scenario leaves to the tests, or that is only
   needed while the feature is being made:
   - Each milestone is a numbered `###` section, named after what the user does (e.g. `### 2. Alice exports a book
@@ -90,7 +91,7 @@ Groups: "Write the export file".
   The labels of the arrows say what the user does, and the boxes what the app does in response. A short milestone
   has a short chart; a milestone with a single step has a chart with a single arrow.
 - Each call-out is a node with the class `note`, joined to its step with a dotted line (`step -.- note_1`). It has a
-  bold title, which states the point of the call-out (as the title of a footnote does), and a bullet (`•`) per rule,
+  bold title, which states the point of the call-out (as in the call-outs of a scenario), and a bullet (`•`) per rule,
   choice or edge-case. Only edge-cases get a label (`Edge-case:`). A step may have more than one call-out, e.g. to
   keep the call-outs of one topic together.
 - The text of a call-out is broken into lines of at most about 112 characters with `<br/>`; a continuation line of
@@ -141,7 +142,7 @@ phase we only write and review the test plan: no tests are written yet.
 
 - Before writing a batch, ask me about the design choices that change what the tests assert, and propose an
   answer. I often refine the proposal.
-- Record every decision in the draft scenario (in its design notes, or in its flow chart and footnotes when the
+- Record every decision in the draft scenario (in its design notes, or in its flow chart and call-outs when the
   decision changes the workflow), so that the draft scenarios stay the single description of the design.
 - Per batch, the test plan lists the test files, and the code units (e.g. action files, rules files, and the errors
   that they define) that the tests exercise. The tests are the spec of the code structure: what they import (e.g. the
@@ -179,10 +180,10 @@ are left to the tests.
 
 - Split the work in one or more suitable batches (as you see fit), and ask me to review each batch.
 - To convert a draft scenario into a final scenario:
-  - Bring the introduction, the flow chart and the footnotes up to date with what was built: the decisions that
-    were made in the later phases, and the code units that the tests and the code introduced.
-  - Move what the reader needs to understand the high-level design from the design notes into the footnotes. The
-    rest is covered by the tests.
+  - Bring the introduction, the flow chart and its call-outs up to date with what was built: the decisions that
+    were made in the later phases.
+  - Move what the reader needs to understand the high-level design from the design notes into the call-outs of the
+    flow chart. The rest is covered by the tests.
   - Add the `run_scenario` function, with the code units of the feature.
   - Remove the `## Design notes (to be dropped)` section.
 - Update the existing scenarios whose behaviour the feature changed (the decisions of the draft list the ones that
