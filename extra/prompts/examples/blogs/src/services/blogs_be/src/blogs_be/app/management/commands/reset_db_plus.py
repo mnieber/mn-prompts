@@ -16,7 +16,7 @@ class Command(BaseCommand):
 
     def handle(self, reset_migrations=False, **options):
         if reset_migrations:
-            call_command("delete-migration-files")
+            call_command("delete_migration_files")
             call_command("makemigrations")
             # makemigrations leaves a connection open, and reset_db can't drop the
             # database while it's in use.
