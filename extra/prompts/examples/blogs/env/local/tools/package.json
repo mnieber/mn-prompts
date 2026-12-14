@@ -1,0 +1,8 @@
+{
+  "name": "blogs-tools",
+  "private": true,
+  "description": "The local install of the code formatting tools (jaz tools.install)",
+  "devDependencies": {
+    "prettier": "3.3.3"
+  }
+}

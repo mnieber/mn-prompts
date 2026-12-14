@@ -7,6 +7,7 @@ from ./jaz/docker/docker.jaz export * as docker
 from ./jaz/dial/dial.jaz export * as dial
 from ./jaz/compose/compose.jaz export * as compose
 from ./jaz/python/python.jaz export * as python
+from ./jaz/tools/tools.jaz export * as tools
 from ./jaz/be/be.jaz export * as be
 from ./jaz/fe/fe.jaz export * as fe
 

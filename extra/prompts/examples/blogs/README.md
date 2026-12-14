@@ -60,6 +60,18 @@ This app is a toy that showcases code patterns, so its tests do the same: each p
 We don't test every edge case, and we don't repeat a test on another form or endpoint. If an edge case breaks later,
 we simply fix it. In a real application you would test the edge cases as well, so don't copy this policy to one.
 
+## Formatting the code
+
+The code is formatted with black (`blogs_be`) and prettier (`blogs_fe`). `jaz tools.install` installs both in
+`env/local/tools`, at the versions in the `tools` section of `env/local/config/base.yaml` (black and node, in the
+git-ignored virtualenv `venv`) and in `package.json` (prettier, in the git-ignored `node_modules`). That way every dev
+formats with the same versions. Run `jaz tools.install` again after a change of the versions. Then format the code with:
+
+```
+$ jaz be.format-code
+$ jaz fe.format-code
+```
+
 ## Configuration
 
 The config is in `env/local/config/base.yaml`. Put your own settings in `env/local/config/local.yaml`, which

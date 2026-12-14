@@ -1,4 +1,5 @@
 🐭.script = ⚙️.module.dirname / "../service/service_tools.py"
+🐭.tools_script = ⚙️.module.dirname / "../tools/tools_tools.py"
 
 # Run cmd in the container of blogs_be (/services/be/container), as user and in
 # workdir if they are given.
@@ -17,3 +18,8 @@ run-server():
 shell():
     🐆.shell = ⚙️.get_config(path="/services/be/shell")
     🐭.exec(cmd=🐆.shell)
+
+# Format the code of blogs_be with black, on the host (install it with jaz tools.install).
+[interactive]
+format-code():
+    @⚙️.python 🐭.tools_script format --root-dir=⚙️.root_module.dirname --tool=black --service-dir=src/services/blogs_be

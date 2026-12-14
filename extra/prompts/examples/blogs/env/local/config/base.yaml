@@ -24,6 +24,13 @@ compose:
   pip_custom_packages: ""
   init:
     homepage: http://localhost:3000/
+tools:
+  # The directory of the formatting tools, relative to the root of the project (the version
+  # of prettier is in the package.json there)
+  dir: env/local/tools
+  black: 26.10.1
+  nodeenv: 1.12.0
+  node: 22.11.0
 python:
   services:
     - blogs_be

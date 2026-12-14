@@ -1,4 +1,5 @@
 🐭.script = ⚙️.module.dirname / "../service/service_tools.py"
+🐭.tools_script = ⚙️.module.dirname / "../tools/tools_tools.py"
 
 # Run cmd in the container of blogs_fe (/services/fe/container), as user and in
 # workdir if they are given.
@@ -22,3 +23,8 @@ install():
 shell():
     🐆.shell = ⚙️.get_config(path="/services/fe/shell")
     🐭.exec(cmd=🐆.shell)
+
+# Format the code of blogs_fe with prettier, on the host (install it with jaz tools.install).
+[interactive]
+format-code():
+    @⚙️.python 🐭.tools_script format --root-dir=⚙️.root_module.dirname --tool=prettier --service-dir=src/services/blogs_fe

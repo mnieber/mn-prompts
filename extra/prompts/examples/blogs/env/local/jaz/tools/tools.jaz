@@ -1,0 +1,9 @@
+🐭.script = ⚙️.module.dirname / "tools_tools.py"
+
+# Install the code formatting tools in /tools/dir: black and node at the versions in /tools
+# in a virtualenv there, and prettier (see package.json there) in its node_modules. Both
+# are git-ignored. It replaces an existing install. Run jaz server.format-code and jaz fe.format-code to
+# format the code with these tools.
+[interactive]
+install():
+    @⚙️.python 🐭.script install --root-dir=⚙️.root_module.dirname

@@ -1,3 +1,5 @@
 docker/env_files/*.env
 secrets.env
 config/local.yaml
+tools/venv
+tools/node_modules
