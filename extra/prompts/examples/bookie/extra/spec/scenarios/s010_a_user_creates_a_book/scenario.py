@@ -40,6 +40,8 @@ def run_scenario():
 markdown_node = sunya.add_markdown_node(scenario, "A user creates a book")
 
 markdown_node.markdown = """
+Status: done
+
 A user creates a book with lorem ipsum text. The book has 3 chapters, and each chapter has paragraphs with at most N
 bad words.
 

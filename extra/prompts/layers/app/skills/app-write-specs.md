@@ -80,11 +80,13 @@ format (see the `app-write-sequence-diagrams` skill) when I ask for it.
 
 ### Draft scenarios
 
-In the design phase, a new feature is described in a draft scenario (see the
-[development workflow](./app-apply-development-phases.md)): a scenario file without the `run_scenario` function, whose
-markdown ends with a `## Design notes (to be dropped)` section. In the scenarios phase, the draft is converted into a
-final scenario: the design notes are removed, and the `run_scenario` function is added. See
-`examples/bookie/extra/spec/scenarios/s020_a_user_exports_a_book/scenario.py` for an example of a draft scenario.
+Each scenario has a status (`drafted`, `planned` or `done`) on the first line of its markdown (see the
+[development workflow](./app-apply-development-phases.md)). In the design phase, a new feature is described in draft
+scenarios: new or existing scenario files with the status `drafted`, whose markdown ends with a `## Design notes (to
+be dropped)` section. A new draft scenario has no `run_scenario` function yet. In the scenarios phase, the draft is
+converted into a final scenario: the design notes are removed, the `run_scenario` function is added or brought up to
+date, and the status becomes `done`. See `examples/bookie/extra/spec/scenarios/s020_a_user_exports_a_book/scenario.py`
+for an example of a draft scenario.
 
 ## Numbering
 

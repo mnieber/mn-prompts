@@ -5,6 +5,8 @@ scenario = sunya.add_scenario("s020_a_user_exports_a_book")
 markdown_node = sunya.add_markdown_node(scenario, "A user exports a book")
 
 markdown_node.markdown = """
+Status: drafted
+
 A user exports the book that Bookie creates to a file, so that they can read it in another program. Bookie writes
 the book in Markdown or as plain text, and never overwrites a file without asking.
 

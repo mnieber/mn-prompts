@@ -25,18 +25,34 @@ I will ask you to use brief-mode when I anticipate that the design notes and the
 interesting to me. In that case you can keep them very brief and just write down the essentials there so that they can serve you
 in the next phases.
 
+## The status of a scenario
+
+Each scenario has a status, on the first line of its markdown (e.g. `Status: drafted`):
+
+- `drafted`: the scenario describes features that are designed, but not yet covered by the test plan.
+- `planned`: the test plan covers all the changes in the scenario, but the code isn't written yet.
+- `done`: the scenario describes what was built.
+
+A scenario goes from `done` (or from nothing, when it is new) to `drafted` in the design phase, from `drafted` to
+`planned` in the test plan phase, and from `planned` to `done` in the scenarios phase. A scenario with the status
+`drafted` or `planned` is called a draft scenario.
+
+The changes of a draft scenario are its diff with the last commit in which it had the status `done` (for a new
+scenario: the whole file). A draft may hold several features: they are all part of its changes, and the scenario
+only goes back to `done` when all of them are built.
+
+`RULE`: a scenario only goes from `done` to `drafted` when its `done` version is committed. When it isn't, ask me to
+commit it first.
+
 ## 1. Design
 
-The new features are designed in draft scenarios: new scenario files (`extra/spec/scenarios/`) that describe what
-the user does, what should happen, and the decisions that were made. A draft scenario has the layout of a final
-scenario (see [writing specs](./app-write-specs.md)), without the `run_scenario` function, and with an extra `##
-Design notes (to be dropped)` section at the end of its markdown. The draft scenarios only describe the work that is
-not yet in the scenarios. A draft scenario may end up as a scenario of its own, or be merged into existing scenarios
-in the scenarios phase.
-
-`RULE`: in the design phase, only write new (draft) scenarios. Don't update the existing scenarios: when the feature
-changes the behaviour of an existing scenario, say so in the other decisions of the draft. The existing scenarios are
-updated in the scenarios phase.
+The new features are designed in draft scenarios (`extra/spec/scenarios/`) that describe what the user does, what
+should happen, and the decisions that were made. A feature is designed in a new scenario, in existing scenarios, or
+both: write the new behaviour into the scenarios where it belongs, as they will read when the feature is done, and
+set their status to `drafted`. A draft scenario has the layout of a final scenario (see
+[writing specs](./app-write-specs.md)), with an extra `## Design notes (to be dropped)` section at the end of its
+markdown. A new draft scenario has no `run_scenario` function yet; in an existing scenario, the `run_scenario`
+function is brought up to date in the scenarios phase.
 
 `RULE`: don't decide on the code units in the design phase: the tests decide them (see the test plan). The flow chart
 and its call-outs describe the workflow and the features. Only name a code unit that already exists, when it helps
@@ -67,8 +83,7 @@ to understand the flow.
   - The section ends with a `### Other decisions` section: one bullet per decision that the charts don't show
     already, with the alternative(s) that were not chosen, and "(the user's choice)" when I made the decision. A
     decision that a chart shows (the diagram or a milestone chart, with their call-outs) is not repeated here.
-    Open questions also go here, marked as open, with a proposal. A change to the behaviour of an existing scenario
-    is also listed here.
+    Open questions also go here, marked as open, with a proposal.
 
 ```markdown
 ## Design notes (to be dropped)
@@ -143,6 +158,10 @@ Translate the draft scenarios into a test plan (`extra/spec/design/test_plan.md`
 description of the tests. Group the tests in batches (one feature or group of related features per batch). In this
 phase we only write and review the test plan: no tests are written yet.
 
+- Find the changes of each draft scenario with `git diff` (see "The status of a scenario"). The test plan covers
+  every change: each one is tested by a test of the plan, or the plan says why it needs no test (e.g. it only
+  rewords the scenario).
+
 - Before writing a batch, ask me about the design choices that change what the tests assert, and propose an
   answer. I often refine the proposal.
 - Record every decision in the draft scenario (in its design notes, or in its flow chart and call-outs when the
@@ -151,9 +170,13 @@ phase we only write and review the test plan: no tests are written yet.
   that they define) that the tests exercise. The tests are the spec of the code structure: what they import (e.g. the
   action file that defines an error) implies which code units exist and where they live. Browser tests import no app
   code; there, the urls, component names, fake endpoints and field labels that they use play this role.
-- Ask me to review the test plan when it's done.
+- Ask me to review the test plan when it's done. When I have approved it, set the status of the draft scenarios to
+  `planned`.
 
 `RULE`: after generating the test-plan you don't need to summarize it for me.
+
+`RULE`: while a scenario is `planned` (in the tests and code phases), every change to the scenario also updates the
+test plan, in the same step, so that the test plan keeps covering all the changes of the scenario.
 
 ## 3. Tests
 
@@ -174,24 +197,24 @@ You write the code that makes the tests pass, following the skills of the layer.
 - Run the whole test suite at the end. Don't run tests that cost money (e.g. e2e tests that call an external
   service) without asking.
 - When the draft scenarios and the tests don't settle a choice, pick a sensible option, and mention it in your report. When the choice matters to the design, ask.
+- When such a choice adds behaviour that no test covers, say so in your report.
 
 ## 5. Scenarios
 
-The draft scenarios are converted into final scenarios, and the existing scenarios are updated with the changes
-that affect the high-level workflows and features (see [writing specs](./app-write-specs.md)). Edge cases and details
-are left to the tests.
+The draft scenarios are converted into final scenarios, which describe the high-level workflows and features that
+were built (see [writing specs](./app-write-specs.md)). Edge cases and details are left to the tests.
 
 - Split the work in one or more suitable batches (as you see fit), and ask me to review each batch.
 - To convert a draft scenario into a final scenario:
   - Bring the introduction, the flow chart and its call-outs up to date with what was built: the decisions that
-    were made in the later phases.
+    were made in the later phases, including the choices that were made in the code phase.
   - Move what the reader needs to understand the high-level design from the design notes into the call-outs of the
     flow chart. The rest is covered by the tests.
-  - Add the `run_scenario` function, with the code units of the feature.
+  - Add the `run_scenario` function (or bring it up to date), with the code units of the feature.
   - Remove the `## Design notes (to be dropped)` section.
-- Update the existing scenarios whose behaviour the feature changed (the other decisions of the draft list the ones
-  that were known in the design phase). A draft scenario may also be merged into an existing scenario, when that reads
-  better.
+  - Set its status to `done`.
+- A new draft scenario may also be merged into an existing scenario, when that reads better.
+- These changes describe what was built, so they don't update the test plan.
 - When no draft scenario is left, the feature is done. The glossary is not emptied: check that the concepts of the
   feature are in it, and that their entries match the final design.
 - Format the scenario files with `black`. Don't render them with sunya: I do that myself.
