@@ -31,7 +31,8 @@ The new features are designed in draft scenarios: new scenario files (`extra/spe
 the user does, what should happen, and the decisions that were made. A draft scenario has the layout of a final
 scenario (see [writing specs](./app-write-specs.md)), without the `run_scenario` function, and with an extra `##
 Design notes (to be dropped)` section at the end of its markdown. The draft scenarios only describe the work that is
-not yet in the scenarios.
+not yet in the scenarios. A draft scenario may end up as a scenario of its own, or be merged into existing scenarios
+in the scenarios phase.
 
 `RULE`: in the design phase, only write new (draft) scenarios. Don't update the existing scenarios: when the feature
 changes the behaviour of an existing scenario, say so in the other decisions of the draft. The existing scenarios are
