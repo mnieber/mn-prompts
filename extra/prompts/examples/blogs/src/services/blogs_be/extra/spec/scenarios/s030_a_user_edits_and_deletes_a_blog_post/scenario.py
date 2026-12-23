@@ -44,7 +44,7 @@ flowchart TD
     update_request(["The frontend calls the UpdateBlogPostApiView"]) --> check
 
     subgraph edit_blog_post ["Edit a blog post in the blog"]
-        check["Check the title and the content for forbidden words"] --> forbidden{{"Are there forbidden words?"}}:::choice
+        check["Check the title and the<br/>content for forbidden words"] --> forbidden{{"Are there forbidden words?"}}:::choice
         forbidden -- yes --> refused["Raise an error"]
         forbidden -- no --> update["Update the blog post"]
         update --> returned["Return the blog post"]
@@ -53,13 +53,12 @@ flowchart TD
     delete_request(["The frontend calls the DeleteBlogPostsApiView"]) --> delete_posts
 
     subgraph delete_blog_posts ["Delete some blog posts in the blog"]
-        delete_posts["Delete the blog posts"]
+        delete_posts["Delete the blog posts ⓘ"]
     end
 
-    note_1["<b>The blog posts are deleted without a check</b>"]:::note
-    delete_posts -.- note_1
+    click delete_posts call note() "
+        <b>The blog posts are deleted without a check</b>"
 
     classDef choice color:#c9a227
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
 """

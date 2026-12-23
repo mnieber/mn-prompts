@@ -50,12 +50,12 @@ bad words.
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
-    create(["The user calls create_book with the create_book_form"]) --> book
+    create(["The user calls create_book<br/>with the create_book_form"]) --> book
 
     subgraph create_book ["Create a book with lorem ipsum text"]
         book["Create the book"] --> chapter["Create a chapter"]
         chapter --> paragraph["Create a paragraph with lorem ipsum text"]
-        paragraph --> filter["Filter the paragraph to have at most N bad words"]
+        paragraph --> filter["Filter the paragraph to have at most N bad words ⓘ"]
         filter --> add_paragraph["Add the paragraph to the chapter"]
         add_paragraph --> more_paragraphs{{"Are there more paragraphs?"}}:::choice
         more_paragraphs -- yes --> paragraph
@@ -65,10 +65,10 @@ flowchart TD
         all_chapters -- yes --> returned["Return the book"]
     end
 
-    note_1["<b>A bad word contains an 'a' or a 'b'</b><br/>• After stripping the #quot;aaa#quot; prefix."]:::note
-    filter -.- note_1
+    click filter call note() "
+        <b>A bad word contains an 'a' or a 'b'</b>
+        <br/>• After stripping the #quot;aaa#quot; prefix."
 
     classDef choice color:#c9a227
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
 """

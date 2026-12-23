@@ -18,7 +18,7 @@ flowchart TD
     start(["The user creates a book with --export"]) --> create["Create the book"]
 
     subgraph render ["Render the book"]
-        create --> format{{"Which format did the user choose?"}}:::choice
+        create --> format{{"Which format did the user choose? ⓘ"}}:::choice
         format -- markdown --> markdown["Render the chapters as Markdown sections"]
         format -- text --> text["Render the chapters as plain text"]
     end
@@ -27,7 +27,7 @@ flowchart TD
     text --> exists
 
     subgraph export ["Write the export file"]
-        exists{{"Does the file exist?"}}:::choice
+        exists{{"Does the file exist? ⓘ"}}:::choice
         exists -- no --> write["Write the file"]
         exists -- yes --> confirm{{"Does the user confirm?"}}:::choice
         confirm -- yes --> write
@@ -36,13 +36,13 @@ flowchart TD
 
     write --> report["Print the path of the file"]
 
-    note_1["<b>The format follows the extension</b><br/>• The user chooses it with the extension of the file (<code>.md</code> or <code>.txt</code>)."]:::note
-    format -.- note_1
-    note_2["<b>An existing file is never overwritten silently</b>"]:::note
-    exists -.- note_2
+    click format call note() "
+        <b>The format follows the extension</b>
+        <br/>• The user chooses it with the extension of the file (<code>.md</code> or <code>.txt</code>)."
+    click exists call note() "
+        <b>An existing file is never overwritten silently</b>"
 
     classDef choice color:#c9a227
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 ```
 
 ## Design notes (to be dropped)
@@ -55,12 +55,15 @@ Groups: "Render the book", "Write the export file".
 %%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
     start(["Alice has written The Lorem Book"]) -- "Alice runs bookie create-book --title #quot;The Lorem Book#quot; --export the_lorem_book.md" --> create["Create the book"]
-    create --> write["Write the_lorem_book.md: the title as a # heading, and each chapter as a ## section with its paragraphs"]
-    write --> print["Print the path of the file after the summary of the book"]
-    note_1["<b>The format follows the extension</b><br/>• Without a path (<code>--export</code> alone), the file name is the title of the book in snake case, with the <code>.md</code><br/>#nbsp;#nbsp;extension.<br/>• Edge-case: an unknown extension (e.g. <code>.pdf</code>) fails before the book is created, with #quot;Bookie can only export to<br/>#nbsp;#nbsp;.md or .txt#quot;."]:::note
-    write -.- note_1
+    create --> write["Write the_lorem_book.md: the title<br/>as a # heading, and each chapter as<br/>a ## section with its paragraphs ⓘ"]
+    write --> print["Print the path of the file<br/>after the summary of the book"]
 
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
+    click write call note() "
+        <b>The format follows the extension</b>
+        <br/>• Without a path (<code>--export</code> alone), the file name is the title of the book in snake case,
+        with the <code>.md</code> extension.
+        <br/>• Edge-case: an unknown extension (e.g. <code>.pdf</code>) fails before the book is created, with
+        #quot;Bookie can only export to .md or .txt#quot;."
 ```
 
 ### 2. Alice exports a book that was exported before
@@ -70,12 +73,14 @@ Groups: "Write the export file".
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
-    start(["Alice has exported The Lorem Book before"]) -- "Alice exports The Lorem Book again" --> ask["Ask whether to overwrite the_lorem_book.md"]
+    start(["Alice has exported The Lorem Book before"]) -- "Alice exports The Lorem Book again" --> ask["Ask whether to overwrite the_lorem_book.md ⓘ"]
     ask -- "Alice confirms" --> overwrite["Overwrite the file"]
-    note_1["<b>An existing file is only overwritten after a confirmation</b><br/>• Edge-case: with <code>--yes</code>, Bookie overwrites the file without asking.<br/>• Edge-case: when Alice doesn't confirm, the existing file stays, and Bookie prints #quot;The book was not exported#quot;."]:::note
-    ask -.- note_1
 
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
+    click ask call note() "
+        <b>An existing file is only overwritten after a confirmation</b>
+        <br/>• Edge-case: with <code>--yes</code>, Bookie overwrites the file without asking.
+        <br/>• Edge-case: when Alice doesn't confirm, the existing file stays, and Bookie prints #quot;The book was
+        not exported#quot;."
 ```
 
 ### 3. Bob exports a book as plain text
@@ -85,11 +90,11 @@ Groups: "Render the book".
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
-    start(["Bob has a book"]) -- "Bob exports the book to book.txt" --> text["Underline the chapter titles with =, and wrap the paragraphs at 80 characters"]
-    note_1["<b>The title style is kept</b><br/>• The title style of the chapters (see the chapter title styles) is kept in both formats."]:::note
-    text -.- note_1
+    start(["Bob has a book"]) -- "Bob exports the book to book.txt" --> text["Underline the chapter titles with =,<br/>and wrap the paragraphs at 80 characters ⓘ"]
 
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
+    click text call note() "
+        <b>The title style is kept</b>
+        <br/>• The title style of the chapters (see the chapter title styles) is kept in both formats."
 ```
 
 ### Other decisions

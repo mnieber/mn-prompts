@@ -36,7 +36,7 @@ flowchart TD
     visit(["The user visits the blogs route"]) --> button
 
     subgraph create_blog ["Create a blog for the user"]
-        button["Show the create-blog button in the top bar of the DashboardFrame"] --> press["The user presses the create-blog button"]
+        button["Show the create-blog button in<br/>the top bar of the DashboardFrame"] --> press["The user presses the create-blog button"]
         press --> form["The user fills out and submits the blog form"]
         form --> create["Create the blog"]
     end

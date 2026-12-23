@@ -37,7 +37,7 @@ flowchart TD
     request(["The frontend calls the CreateBlogApiView"]) --> check
 
     subgraph create_blog ["Create a blog for the user"]
-        check["Check the name and the description for forbidden words"] --> forbidden{{"Are there forbidden words?"}}:::choice
+        check["Check the name and the<br/>description for forbidden words"] --> forbidden{{"Are there forbidden words?"}}:::choice
         forbidden -- yes --> refused["Raise an error"]
         forbidden -- no --> create["Create the blog"]
         create --> returned["Return the blog"]

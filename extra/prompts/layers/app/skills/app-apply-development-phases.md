@@ -108,27 +108,25 @@ Groups: "Write the export file".
 - It is a `flowchart TD`. A rounded start node (`(["..."])`) says who starts the milestone, and in which situation.
   The labels of the arrows say what the user does, and the boxes what the app does in response. A short milestone
   has a short chart; a milestone with a single step has a chart with a single arrow.
-- Each call-out is a node with the class `note`, joined to its step with a dotted line (`step -.- note_1`). It has a
-  bold title, which states the point of the call-out (as in the call-outs of a scenario), and a bullet (`•`) per rule,
-  choice or edge-case. Only edge-cases get a label (`Edge-case:`). A step may have more than one call-out, e.g. to
-  keep the call-outs of one topic together.
-- The text of a call-out is broken into lines of at most about 112 characters with `<br/>`; a continuation line of
-  a bullet starts with `#nbsp;#nbsp;`. The first line of the chart raises the width at which Mermaid wraps a label
-  (it is 200px by default), so that the call-outs are as wide as their lines. The chart ends with the `classDef`
-  of the call-outs.
-- In the labels, write a double quote as `#quot;`, `<` as `#lt;` and `>` as `#gt;`, and inline code as
-  `<code>...</code>` (Mermaid doesn't render backticks). Don't use a Mermaid keyword (e.g. `end`, `call`) as the id
-  of a node.
+- Each call-out is a pop-over of its step, in the format of the call-outs of a scenario (see "The call-outs" in
+  [writing specs](./app-write-specs.md)): a `click <step> call note() "..."` line, and a ` ⓘ` at the end of the text of
+  the step. It has a bold title, which states the point of the call-out, and a bullet (`•`) per rule, choice or
+  edge-case. Only edge-cases get a label (`Edge-case:`). A step may have more than one call-out, e.g. to keep the
+  call-outs of one topic together.
+- The text of a node that is longer than 50 characters is broken into lines with `<br/>`.
+- In the text of a node, write a double quote as `#quot;`, `<` as `#lt;` and `>` as `#gt;`. Don't use a Mermaid
+  keyword (e.g. `end`, `call`) as the id of a node.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 900}}}%%
 flowchart TD
-    start(["Alice has exported The Lorem Book before"]) -- "Alice exports The Lorem Book again" --> ask["Ask whether to overwrite the_lorem_book.md"]
+    start(["Alice has exported The Lorem Book before"]) -- "Alice exports The Lorem Book again" --> ask["Ask whether to overwrite the_lorem_book.md ⓘ"]
     ask -- "Alice confirms" --> write["Overwrite the file"]
-    note_1["<b>The file name follows the title</b><br/>• The file name is the title of the book in snake case.<br/>• Edge-case: with <code>--yes</code>, Bookie overwrites the file without asking."]:::note
-    ask -.- note_1
 
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
+    click ask call note() "
+        <b>The file name follows the title</b>
+        <br/>• The file name is the title of the book in snake case.
+        <br/>• Edge-case: with <code>--yes</code>, Bookie overwrites the file without asking."
 ```
 
 ### The glossary
@@ -217,4 +215,6 @@ were built (see [writing specs](./app-write-specs.md)). Edge cases and details a
 - These changes describe what was built, so they don't update the test plan.
 - When no draft scenario is left, the feature is done. The glossary is not emptied: check that the concepts of the
   feature are in it, and that their entries match the final design.
+- When I approve the final scenarios, the test plan of the feature has served its purpose: wipe it (remove its
+  sections from `extra/spec/design/test_plan.md`).
 - Format the scenario files with `black`. Don't render them with sunya: I do that myself.

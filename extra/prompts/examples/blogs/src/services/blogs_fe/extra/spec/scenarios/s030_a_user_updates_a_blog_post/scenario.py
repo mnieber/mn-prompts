@@ -50,7 +50,7 @@ flowchart TD
         form --> update["Update the blog post"]
     end
 
-    select_posts(["The user selects the blog posts they want to delete"]) --> delete_button
+    select_posts(["The user selects the blog<br/>posts they want to delete"]) --> delete_button
 
     subgraph delete_blog_posts ["Delete some blog posts in the blog"]
         delete_button["Show the delete-blog-posts button in the BlogsPage"] --> press_delete["The user presses the delete-blog-posts button"]

@@ -147,16 +147,16 @@ flowchart TD
     check -- no --> step_a
 
     subgraph goal_a ["Achieve goal A"]
-        step_a["Do A"] --> step_b["Do B"]
+        step_a["Do A ⓘ"] --> step_b["Do B"]
     end
 
     step_b --> done
 
-    note_1["<b>A claim about doing A</b><br/>• A rule or choice that the reader needs to know."]:::note
-    step_a -.- note_1
+    click step_a call note() "
+        <b>A claim about doing A</b>
+        <br/>• A rule or choice that the reader needs to know."
 
     classDef choice color:#c9a227
-    classDef note fill:#fdf6e3,stroke:#c9a227,color:#333,text-align:left
 \```
 ````
 
@@ -178,6 +178,8 @@ along the way, and what the user ends up with. It reads top to bottom (`flowchar
 - The steps that achieve a goal of `run_scenario` are grouped in a `subgraph`, named after the goal (e.g.
   `subgraph start ["Start the local proxy"]`). Steps outside a goal (such as the trigger and the steps that connect
   the goals) stay outside the subgraphs.
+- When no arrow crosses the border of a subgraph, Mermaid lays it out sideways: start that subgraph with a
+  `direction TB` line.
 - The node ids are short snake_case names (e.g. `has_settings`).
 - When the chart has choices, it ends with `classDef choice color:#c9a227`, which colours them.
 - A scenario with independent goals (e.g. editing and deleting a blog post) has a trigger per goal, so that the
@@ -190,19 +192,35 @@ along the way, and what the user ends up with. It reads top to bottom (`flowchar
 `RULE`: keep the nodes short. What the reader needs to know beyond the step itself goes into a call-out of the step
 (see below).
 
+`RULE`: break the text of a node that is longer than 50 characters into lines of about equal length with `<br/>`,
+preferably after a comma (e.g. `"Store the pending updates<br/>and the message in the chat"`). Long lines make the
+whole chart wider, and its text smaller. (The first line of the chart raises the width at which Mermaid itself wraps
+a text, which is 200px by default.)
+
 ### The call-outs
 
 A call-out adds to a step what the reader needs to know about it: a rule, a choice that the user sees, or a reason.
 
-- A call-out is a node with the class `note`, joined to its step with a dotted line (`step -.- note_1`). Its ids are
-  numbered in the order of the chart (`note_1`, `note_2`, ...), and they follow the steps of the chart.
+- A call-out is a pop-over: the reader sees it when the mouse hovers the step. It is written as the tooltip of the
+  step: `click <step> call note() "<text>"`. The name `note` has no meaning, but Mermaid needs one.
+- The text of a step with a call-out ends with ` ⓘ`, so that the reader knows that there is something to hover.
 - It has a bold title, which states the point of the call-out (e.g. `<b>Copies cannot be recalled</b>`), and
-  optionally a bullet (`•`) per rule or choice. A call-out whose title says it all has no bullets.
-- The text is broken into lines of at most about 112 characters with `<br/>`; a continuation line of a bullet starts
-  with `#nbsp;#nbsp;`. The first line of the chart raises the width at which Mermaid wraps a label (it is 200px by
-  default), so that the call-outs are as wide as their lines. The chart ends with the `classDef` of the call-outs.
-- In the labels, write a double quote as `#quot;`, `<` as `#lt;` and `>` as `#gt;`, and inline code as
-  `<code>...</code>` (Mermaid doesn't render backticks).
+  optionally a bullet (`<br/>• ...`) per rule or choice. A call-out whose title says it all has no bullets.
+- A step has at most one `click` line, since Mermaid only keeps the last one. When a step has several call-outs,
+  they are in the same text, and each next title starts with `<br/><br/>`.
+- A call-out that belongs to several steps is repeated for each of them.
+- The title and each bullet start on a new line of the source, indented by 8 spaces, and long lines are wrapped. The
+  pop-over ignores these line breaks: only `<br/>` starts a new line in it.
+- The `click` lines come after the steps, in the order of the steps, and before the `classDef` lines.
+- In a call-out, write a double quote as `#quot;`, `<` as `&lt;` and `>` as `&gt;`, and inline code as
+  `<code>...</code>`. (In the text of a node, `<` is `#lt;` and `>` is `#gt;`.) Mermaid doesn't render backticks.
+- When the step already links to a page, the call-out replaces the tooltip of the link:
+  `click <step> href "<url>" "<text>"`.
+
+Sunya adds the style of the pop-overs to the rendered document, so don't add it to the scenario.
+
+`RULE`: the chart must make sense without its call-outs, since they are hidden until the reader hovers the step (and
+in print). Put what the reader can't miss in the steps, the choices or the description of the scenario.
 
 `RULE`: a call-out explains the high-level design, not the edge cases (see the goal of the spec files), and only the
 technical details that the reader of the scenario needs to understand the workflow and the features. Leave out code
