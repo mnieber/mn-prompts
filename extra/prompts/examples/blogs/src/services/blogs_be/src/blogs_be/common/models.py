@@ -2,7 +2,7 @@ import uuid
 
 from django.db import models
 
-from blogs_be.common.fields import AutoCreatedAtField, AutoLastModifiedAtField
+from blogs_be.common.fields import AutoCreatedAtField
 
 
 class BaseModel(models.Model):
@@ -11,4 +11,3 @@ class BaseModel(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     created_at = AutoCreatedAtField()
-    modified_at = AutoLastModifiedAtField()

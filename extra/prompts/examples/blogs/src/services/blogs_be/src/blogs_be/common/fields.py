@@ -9,13 +9,6 @@ class AutoCreatedAtField(models.DateTimeField):
         super().__init__(*args, **kwargs)
 
 
-class AutoLastModifiedAtField(AutoCreatedAtField):
-    def pre_save(self, model_instance, add):
-        value = now()
-        setattr(model_instance, self.attname, value)
-        return value
-
-
 class SingleLineTextField(models.TextField):
     def formfield(self, **kwargs):
         from django.forms import TextInput

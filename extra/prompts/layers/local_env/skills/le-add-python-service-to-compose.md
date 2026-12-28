@@ -233,6 +233,7 @@ When adding a service to `docker-compose.override.yml`, ask the developer:
    - If yes, then ask for the /opt/projects/<project-name> directory that stores these artifacts.
    - Add volume mounts for `/app/log`, `/app/dumps`, `/app/pytest_report.html`, `fish_history`, `ipython`, and `pudb`.
    - Add mounts for `/app/media` and `/app/static` if it's a django service.
+   - Add a `create-opt-paths` target that creates these paths to the host layer of the service (see [le-add-python-service-to-src](./le-add-python-service-to-src.md)), and ask the developer to run it before `jaz compose.up`.
 
 **RULE:** When in doubt about what should go in `docker-compose.override.yml`, ask the user for clarification.
 

@@ -203,16 +203,29 @@ The service gets an entry in `docker-compose.init-stack.yml` that runs `init-dev
 as its healthcheck, a `start_period` long enough for the first `yarn install`, and `depends_on` the backend with
 `condition: service_healthy`.
 
-## Optional targets
+## Optional: create-opt-paths
 
-It can optionally also provide this target (which is run on the host)
+The volume overlays of `docker-compose.override.yml` (see
+[le-add-python-service-to-compose](./le-add-python-service-to-compose.md)) can mount directories of
+`/opt/projects/<project-name>/<service_name>`. A `create-opt-paths` target creates them. It runs on the host, so it
+belongs in the host layer of the service, `env/local/jaz/fe/fe.jaz` (see
+[le-manage-docker-containers](./le-manage-docker-containers.md)), and not in the `jazzoo` file of the service, whose
+targets run in the container. Run it with `jaz fe.create-opt-paths`.
 
 ```
+# Create the directories and files in /opt/projects/blogs/blogs_fe that
+# docker-compose.override.yml can mount in the container of blogs_fe. Asks for the
+# sudo password.
+[interactive]
 create-opt-paths():
     sudo mkdir -p /opt/projects/blogs/blogs_fe
+    sudo chmod -R 777 /opt/projects/blogs
     sudo echo     "- cmd: echo 'start of the fish history'" >> /opt/projects/blogs/blogs_fe/fish_history
     sudo chmod -R 777 /opt/projects/blogs
 ```
+
+**RULE:** Run the first `chmod` before writing `fish_history`: the `>>` redirect is done by the developer's own shell, not by
+`sudo`, so it fails while the directory is only writable for root.
 
 ---
 

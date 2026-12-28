@@ -338,13 +338,23 @@ non-interactive flag of each command (e.g. `collectstatic --noinput`, `createsup
 
 **RULE:** Add the service to `/python/services` in `env/local/config/base.yaml`, so that `jaz python.pip-compile` compiles its requirements. The Python version that it compiles for (`--python-version=3.12`) should match the base image Python version.
 
-## Optional targets
+## Optional: create-opt-paths
 
-It can optionally also provide this target (which is run on the host)
+The volume overlays of `docker-compose.override.yml` (see
+[le-add-python-service-to-compose](./le-add-python-service-to-compose.md)) can mount directories of
+`/opt/projects/<project-name>/<service_name>`. A `create-opt-paths` target creates them. It runs on the host, so it
+belongs in the host layer of the service, `env/local/jaz/be/be.jaz` (see
+[le-manage-docker-containers](./le-manage-docker-containers.md)), and not in the `jazzoo` file of the service, whose
+targets run in the container. Run it with `jaz be.create-opt-paths`.
 
 ```
+# Create the directories and files in /opt/projects/blogs/blogs_be that
+# docker-compose.override.yml can mount in the container of blogs_be. Asks for the
+# sudo password.
+[interactive]
 create-opt-paths():
     sudo mkdir -p /opt/projects/blogs/blogs_be
+    sudo chmod -R 777 /opt/projects/blogs
     sudo echo     "- cmd: echo 'start of the fish history'" >> /opt/projects/blogs/blogs_be/fish_history
     sudo mkdir -p /opt/projects/blogs/blogs_be/ipython
     sudo mkdir -p /opt/projects/blogs/blogs_be/assets
@@ -353,6 +363,9 @@ create-opt-paths():
     sudo mkdir -p /opt/projects/blogs/blogs_be/static  # when using django
     sudo chmod -R 777 /opt/projects/blogs
 ```
+
+**RULE:** Run the first `chmod` before writing `fish_history`: the `>>` redirect is done by the developer's own shell, not by
+`sudo`, so it fails while the directory is only writable for root.
 
 ---
 

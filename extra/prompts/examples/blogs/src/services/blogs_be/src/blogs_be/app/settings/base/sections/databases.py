@@ -16,5 +16,16 @@ DATABASES = {
 
 MIGRATION_MODULES = {}
 
-DBBACKUP_STORAGE = "django.core.files.storage.FileSystemStorage"
-DBBACKUP_STORAGE_OPTIONS = {"location": "/app/dumps"}
+# Overriding STORAGES replaces Django's defaults, so "default" and "staticfiles" are repeated here
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+    "dbbackup": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": "/app/dumps"},
+    },
+}

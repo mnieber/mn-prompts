@@ -14,7 +14,7 @@ Primary reference: `blogs_be/src/blogs_be/blogs/models.py`
 
 ## Base class
 
-RULE: All models inherit from `BaseModel` (from `common.models`), not Django's `models.Model` directly. `BaseModel` provides the `id` (UUID) and timestamp fields.
+RULE: All models inherit from `BaseModel` (from `common.models`), not Django's `models.Model` directly. `BaseModel` provides the `id` (UUID) and `created_at` fields.
 
 ## Field types
 

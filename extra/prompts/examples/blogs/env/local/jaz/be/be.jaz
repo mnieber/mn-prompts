@@ -23,3 +23,18 @@ shell():
 [interactive]
 format-code():
     @⚙️.python 🐭.tools_script format --root-dir=⚙️.root_module.dirname --tool=black --service-dir=src/services/blogs_be
+
+# Create the directories and files in /opt/projects/blogs/blogs_be that
+# docker-compose.override.yml can mount in the container of blogs_be. Asks for the
+# sudo password.
+[interactive]
+create-opt-paths():
+    sudo mkdir -p /opt/projects/blogs/blogs_be
+    sudo chmod -R 777 /opt/projects/blogs
+    sudo echo     "- cmd: echo 'start of the fish history'" >> /opt/projects/blogs/blogs_be/fish_history
+    sudo mkdir -p /opt/projects/blogs/blogs_be/ipython
+    sudo mkdir -p /opt/projects/blogs/blogs_be/assets
+    sudo touch    /opt/projects/blogs/blogs_be/pytest_report.html
+    sudo mkdir -p /opt/projects/blogs/blogs_be/media
+    sudo mkdir -p /opt/projects/blogs/blogs_be/static
+    sudo chmod -R 777 /opt/projects/blogs

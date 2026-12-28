@@ -135,6 +135,9 @@ shell():
     🐭.exec(cmd=🐆.shell)
 ```
 
+A service layer is also the place for other targets that run on the host for one service, such as `create-opt-paths`
+(see [le-add-python-service-to-src](./le-add-python-service-to-src.md)).
+
 The `env/local/jazzoo` module exports it (`from ./jaz/be/be.jaz export * as be`). The config names the
 container of each service layer, and its shell, which follows `/docker/shell` unless the developer overrides it:
 

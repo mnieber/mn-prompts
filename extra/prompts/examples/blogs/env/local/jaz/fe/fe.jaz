@@ -28,3 +28,13 @@ shell():
 [interactive]
 format-code():
     @⚙️.python 🐭.tools_script format --root-dir=⚙️.root_module.dirname --tool=prettier --service-dir=src/services/blogs_fe
+
+# Create the directories and files in /opt/projects/blogs/blogs_fe that
+# docker-compose.override.yml can mount in the container of blogs_fe. Asks for the
+# sudo password.
+[interactive]
+create-opt-paths():
+    sudo mkdir -p /opt/projects/blogs/blogs_fe
+    sudo chmod -R 777 /opt/projects/blogs
+    sudo echo     "- cmd: echo 'start of the fish history'" >> /opt/projects/blogs/blogs_fe/fish_history
+    sudo chmod -R 777 /opt/projects/blogs
